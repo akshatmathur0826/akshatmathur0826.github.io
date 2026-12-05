@@ -18,9 +18,9 @@ const PROJECTS = [
       "An avatar coach adapts its posture and breathing to your fatigue, with a pacing bell and an optional health bar.",
       "Runs at 45–60 FPS; Kalman filtering of the depth data cut live-feedback jitter by 23%.",
       "Evaluated in a 16-participant study comparing three feedback conditions (baseline, health bar, adaptive avatar), scoring 77 on the System Usability Scale.",
-      "Published at ACM Augmented Humans 2026.",
+      "Published at ACM Augmented Humans 2026 and ACM VRST 2026.",
     ],
-    extraLinks: [["ACM paper", "https://doi.org/10.1145/3795011.3797352"]],
+    extraLinks: [["Augmented Humans paper", "https://doi.org/10.1145/3795011.3797352"], ["VRST paper", "https://doi.org/10.1145/3822517.3849957"]],
   },
   {
     slug: "clearance", emoji: "♿", title: "Clearance", kicker: "Mobile · team project",
@@ -118,8 +118,23 @@ const JOURNEY = [
   { type: "award", when: "Mar 2026 – present", title: "Technology Subcommittee, SUDATA", org: "Sydney University Data Society", project: "recsys",
     points: ["Co-developed and delivered a recommender systems workshop for 20 students.",
              "Owned the society website's events page and members-only admin page end to end, including role-based access control."] },
-  { type: "research", when: "2026", title: "Paper at ACM Augmented Humans 2026", org: "Okinawa, Japan", link: ["Read the paper (DOI)", "https://doi.org/10.1145/3795011.3797352"],
-    points: ["Co-authored a peer-reviewed paper on real-time fatigue detection and presented it at the conference."] },
+  { type: "research", when: "Mar 2026", title: "Two papers at ACM Augmented Humans 2026", org: "Okinawa, Japan", project: "augmented-athlete",
+    links: [["Augmented Athlete (DOI)", "https://doi.org/10.1145/3795011.3797352"], ["Personality Matters (DOI)", "https://doi.org/10.1145/3795011.3797362"]],
+    points: ["First author of Augmented Athlete, which I presented at the conference.", "Co-author of a study on avatar personas for Japanese language learning."] },
+  { type: "research", when: "Nov 2026", title: "Paper at ACM VRST 2026", org: "ACM Symposium on Virtual Reality Software and Technology",
+    links: [["A Self-mirroring Avatar (DOI)", "https://doi.org/10.1145/3822517.3849957"]],
+    points: ["First author of a paper on a self-mirroring avatar for real-time fatigue detection and feedback."] },
+];
+const PUBS = [
+  { title: "A Self-mirroring Avatar for Real-Time Vision-Based Fatigue Detection and Feedback in Strength Training",
+    authors: "Akshat Mathur, Katia Bourahmoune, Karlos Ishac", venue: "ACM VRST 2026", year: "2026", role: "First author",
+    doi: "10.1145/3822517.3849957", project: "augmented-athlete" },
+  { title: "Augmented Athlete: Real-Time Fatigue Detection and Embodied Avatar Coaching in Strength Training",
+    authors: "Akshat Mathur, Katia Bourahmoune, Karlos Ishac", venue: "ACM Augmented Humans 2026", year: "2026", role: "First author · Presented",
+    doi: "10.1145/3795011.3797352", project: "augmented-athlete" },
+  { title: "Personality Matters: Evaluating Avatar Personas as Social Interfaces for Japanese Language Learning",
+    authors: "Wenxi Ma, Zhenyu Li, Akshat Mathur, Katia Bourahmoune, Karlos Ishac", venue: "ACM Augmented Humans 2026", year: "2026", role: "Co-author",
+    doi: "10.1145/3795011.3797362" },
 ];
 const JTYPE = { work: ["💼", "Work", "#38bdf8"], edu: ["🎓", "Education", "#a78bfa"], research: ["🔬", "Research", "#34d399"], award: ["🏅", "Awards & community", "#fbbf24"] };
 
@@ -285,15 +300,36 @@ Object.entries(SKILLS).forEach(([group, items]) => {
       h("span", { className: "skill", tabIndex: 0, textContent: name }, h("span", { className: "tip", role: "tooltip", textContent: `Used in: ${used.join(", ")}` }))))));
 });
 
+/* ------------------------------------------------------------------ publications */
+const pubList = $("#pubs");
+PUBS.forEach((p) => {
+  const authors = h("p", { className: "pub-authors" });
+  p.authors.split(", ").forEach((a, i, arr) => {
+    authors.append(a === "Akshat Mathur" ? h("b", { textContent: a }) : a);
+    if (i < arr.length - 1) authors.append(", ");
+  });
+  pubList.append(h("li", { className: "pub reveal" },
+    h("div", { className: "pub-meta" }, h("span", { className: "pub-venue", textContent: p.venue }), h("span", { className: "pub-role", textContent: p.role })),
+    h("a", { className: "pub-title", href: `https://doi.org/${p.doi}`, target: "_blank", rel: "noopener", textContent: p.title }),
+    authors,
+    h("div", { className: "pub-links" },
+      h("a", { className: "tl-link", href: `https://doi.org/${p.doi}`, target: "_blank", rel: "noopener", textContent: "Read paper ↗" }),
+      h("button", { className: "tl-link", type: "button", textContent: "Copy citation", onclick: (e) => {
+        const cite = `${p.authors}. ${p.year}. ${p.title}. In ${p.venue.replace("ACM ", "Proceedings of ACM ")}. https://doi.org/${p.doi}`;
+        navigator.clipboard?.writeText(cite).then(() => { e.target.textContent = "Copied ✓"; setTimeout(() => (e.target.textContent = "Copy citation"), 1600); });
+      } }),
+      p.project ? h("button", { className: "tl-link", type: "button", textContent: "See the project →", onclick: () => openProject(p.project) }) : "")));
+});
+
 /* ------------------------------------------------------------------ journey */
 const tl = $("#timeline");
 JOURNEY.forEach((j, i) => {
   const [icon, label, color] = JTYPE[j.type];
-  const hasMore = j.points.length || j.tech || j.link || j.project;
+  const hasMore = j.points.length || j.tech || j.links || j.project;
   const body = h("div", { className: "tl-body", id: `tl-body-${i}` },
     j.points.length ? h("ul", {}, j.points.map((p) => h("li", { textContent: p }))) : "",
     j.tech ? h("div", { className: "tags" }, j.tech.map((t) => h("span", { className: "tag", textContent: t }))) : "",
-    j.link ? h("a", { className: "tl-link", href: j.link[1], target: "_blank", rel: "noopener", textContent: `${j.link[0]} ↗` }) : "",
+    (j.links || []).map(([label, url]) => h("a", { className: "tl-link", href: url, target: "_blank", rel: "noopener", textContent: `${label} ↗` })),
     j.project ? h("button", { className: "tl-link", type: "button", textContent: "See the related project →", onclick: () => openProject(j.project) }) : "");
   const head = h("button", { className: "tl-head", type: "button", ariaExpanded: "false" },
     h("span", { className: "tl-meta" }, h("span", { className: "tl-type", textContent: `${icon} ${label}` }), h("span", { className: "tl-year", textContent: j.when })),
@@ -360,7 +396,7 @@ if (finePointer && !reduceMotion) {
 /* ------------------------------------------------------------------ command palette */
 const palette = $("#palette"), pInput = $("#palette-input"), pList = $("#palette-list");
 const COMMANDS = [
-  ...["about", "journey", "projects", "skills", "contact"].map((id) => ({ label: id[0].toUpperCase() + id.slice(1), hint: "Section", run: () => $(`#${id}`).scrollIntoView() })),
+  ...["about", "journey", "publications", "projects", "skills", "contact"].map((id) => ({ label: id[0].toUpperCase() + id.slice(1), hint: "Section", run: () => $(`#${id}`).scrollIntoView() })),
   ...PROJECTS.map((p) => ({ label: `${p.emoji} ${p.title}`, hint: "Project", run: () => openProject(p.slug) })),
   ...PROJECTS.filter((p) => p.live).map((p) => ({ label: `Try ${p.title} live`, hint: "Demo", run: () => { openProject(p.slug); setTab("demo"); } })),
   { label: "Toggle light / dark theme", hint: "Action", run: toggleTheme },
