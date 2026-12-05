@@ -64,7 +64,8 @@ kbd { font-family: var(--mono); font-size: .72rem; padding: 2px 6px; border: 1px
 .hero-title { font-size: clamp(3rem, 10vw, 6.5rem); line-height: 1; margin: 0 0 18px; letter-spacing: -.04em; font-weight: 800;
   background: var(--grad); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shift 8s ease-in-out infinite; }
 @keyframes shift { 50% { background-position: 100% 0; } }
-.hero-sub { font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--muted); margin: 0 0 34px; min-height: 1.6em; }
+.hero-role { font-size: clamp(1.3rem, 3.2vw, 2rem); font-weight: 700; color: var(--strong); margin: 0 0 8px; letter-spacing: -.01em; }
+.hero-sub { font-size: clamp(1.1rem, 2.4vw, 1.45rem); color: var(--muted); margin: 0 0 34px; min-height: 1.6em; }
 .typed { color: var(--strong); font-weight: 600; }
 .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--c2); margin-left: 3px; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }

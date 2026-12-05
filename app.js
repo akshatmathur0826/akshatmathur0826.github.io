@@ -142,7 +142,7 @@ function toggleTheme() {
 
 /* ------------------------------------------------------------------ typed text */
 (() => {
-  const phrases = ["data pipelines that don't break", "cameras that spot fatigue", "recommenders people actually like", "mobile apps with React Native", "LLM agents that do the shopping"];
+  const phrases = ["ship full-stack products, end to end", "turn depth cameras into real-time coaches", "take ML from prototype to publication", "build platforms enterprise teams rely on"];
   const el = $("#typed");
   if (reduceMotion) return;
   let i = 0, j = phrases[0].length, deleting = true;
