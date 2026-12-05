@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Akshat Mathur · Data, ML, Computer Vision &amp; Mobile</title>
+  <meta name="description" content="Portfolio of Akshat Mathur, Master of Computer Science student at the University of Sydney: data engineering, machine learning, computer vision and mobile development." />
+  <meta property="og:title" content="Akshat Mathur · Portfolio" />
+  <meta property="og:description" content="Data engineering, machine learning, computer vision and mobile development." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='.5' stop-color='%23a78bfa'/><stop offset='1' stop-color='%23f472b6'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='white'>AM</text></svg>" />
+  <script>
+    // set theme before paint to avoid a flash
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+      document.documentElement.dataset.theme = saved || (prefersLight ? "light" : "dark");
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="progress" aria-hidden="true"></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark">AM</span><span class="brand-name">Akshat Mathur</span></a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#journey">Journey</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="kbd-btn" id="open-palette" aria-label="Open command palette"><span>Search</span><kbd>⌘K</kbd></button>
+      <button class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="net" aria-hidden="true"></canvas>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Master of Computer Science · University of Sydney</p>
+        <h1 class="hero-title reveal">Akshat Mathur</h1>
+        <p class="hero-sub reveal">I build <span class="typed" id="typed" aria-live="polite">data pipelines that don't break</span><span class="caret" aria-hidden="true"></span></p>
+        <div class="hero-cta reveal">
+          <a class="btn primary magnetic" href="#projects">See my projects</a>
+          <a class="btn ghost magnetic" href="https://github.com/akshatmathur0826" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+            GitHub
+          </a>
+        </div>
+        <ul class="hero-stats reveal" aria-label="At a glance">
+          <li><strong data-count="6">0</strong><span>featured projects</span></li>
+          <li><strong data-count="23">0</strong><span>tools &amp; skills</span></li>
+          <li><strong data-count="5">0</strong><span>years building</span></li>
+        </ul>
+      </div>
+      <a class="scroll-hint" href="#about" aria-label="Scroll to About"><span></span></a>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <h2 class="section-title reveal"><span class="num">01</span> About</h2>
+      <div class="about-grid">
+        <div class="about-text reveal">
+          <p>I'm a Master of Computer Science student at the University of Sydney. I like taking an idea from raw data to something people can actually use: a pipeline, a model, or an app in someone's pocket.</p>
+          <p>Lately that's meant teaching a stereo camera to notice when an athlete is getting tired, comparing recommenders to see whether "top rated" really means best, and building a phone app that measures how accessible a doorway is.</p>
+        </div>
+        <div class="focus-grid">
+          <button class="focus-card reveal" data-filter="data"><span class="focus-icon">🗄️</span><b>Data engineering</b><small>Pipelines, SQL, ETL</small></button>
+          <button class="focus-card reveal" data-filter="ml"><span class="focus-icon">🧠</span><b>Machine learning</b><small>Recommenders, LLM agents</small></button>
+          <button class="focus-card reveal" data-filter="cv"><span class="focus-icon">👁️</span><b>Computer vision</b><small>Pose tracking, depth</small></button>
+          <button class="focus-card reveal" data-filter="mobile"><span class="focus-icon">📱</span><b>Mobile development</b><small>React Native, Android</small></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+      <h2 class="section-title reveal"><span class="num">02</span> Projects</h2>
+      <div class="filters reveal" role="toolbar" aria-label="Filter projects">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="ml">ML &amp; AI</button>
+        <button class="chip" data-filter="cv">Computer vision</button>
+        <button class="chip" data-filter="data">Data</button>
+        <button class="chip" data-filter="mobile">Mobile</button>
+        <button class="chip" data-filter="web">Web</button>
+      </div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <h2 class="section-title reveal"><span class="num">03</span> Skills</h2>
+      <p class="section-lead reveal">Hover a skill to see which projects use it.</p>
+      <div class="skills" id="skills-grid"></div>
+    </section>
+
+    <!-- JOURNEY -->
+    <section id="journey" class="section">
+      <h2 class="section-title reveal"><span class="num">04</span> Journey</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section contact">
+      <h2 class="section-title reveal"><span class="num">05</span> Let's connect</h2>
+      <p class="section-lead reveal">The best way to reach me or see what I'm working on is GitHub.</p>
+      <a class="btn primary big magnetic reveal" href="https://github.com/akshatmathur0826" target="_blank" rel="noopener">github.com/akshatmathur0826 →</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Built with plain HTML, CSS and JavaScript · <a href="https://github.com/akshatmathur0826/akshatmathur0826.github.io">source</a></p>
+  </footer>
+
+  <!-- PROJECT MODAL -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-inner">
+      <button class="icon-btn modal-close" id="modal-close" aria-label="Close">✕</button>
+      <div class="modal-head">
+        <span class="modal-emoji" id="modal-emoji"></span>
+        <div>
+          <p class="kicker" id="modal-kicker"></p>
+          <h3 id="modal-title"></h3>
+        </div>
+      </div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-tabs" role="tablist">
+        <button role="tab" class="tab active" data-tab="how" aria-selected="true">How it works</button>
+        <button role="tab" class="tab" data-tab="demo" id="demo-tab" aria-selected="false">Try it live</button>
+      </div>
+      <div class="tab-panel" id="panel-how"><ul id="modal-how"></ul><div class="tags" id="modal-tags"></div></div>
+      <div class="tab-panel" id="panel-demo" hidden>
+        <div class="demo-frame"><div class="demo-bar"><i></i><i></i><i></i><span id="demo-url"></span></div><iframe id="demo-iframe" title="Live demo" loading="lazy"></iframe></div>
+      </div>
+      <div class="modal-links" id="modal-links"></div>
+    </div>
+  </dialog>
+
+  <!-- COMMAND PALETTE -->
+  <dialog class="palette" id="palette" aria-label="Command palette">
+    <input id="palette-input" type="text" placeholder="Jump to a section or project…" autocomplete="off" aria-label="Search" />
+    <ul id="palette-list" role="listbox"></ul>
+    <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
