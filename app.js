@@ -99,11 +99,11 @@ const JOURNEY = [
   { type: "work", when: "Jul 2022 – Dec 2023", title: "Software Engineer I", org: "Verizon",
     points: ["Built full-stack internal platforms, including an analytics platform and NLP-powered search."],
     tech: ["React", "TypeScript", "Python", "spaCy", "GraphQL", "Elasticsearch", "PostgreSQL", "Node.js"] },
+  { type: "award", when: "2022 – 2024", title: "3× Verizon Spotlight Award", org: "Verizon",
+    points: ["Recognised three times for cross-functional collaboration and delivering business-critical software."] },
   { type: "work", when: "Jan 2024 – Jul 2025", title: "Software Engineer II", org: "Verizon",
     points: ["Built a server lifecycle-management platform and automation tooling, and reviewed code for other developers."],
     tech: ["React", "TypeScript", "Python", "Ansible", "Jenkins", "Jest", "LLMs"] },
-  { type: "award", when: "2022 – 2024", title: "3× Verizon Spotlight Award", org: "Verizon",
-    points: ["Recognised three times for cross-functional collaboration and delivering business-critical software."] },
   { type: "award", when: "Jun 2025", title: "AWS Certified Cloud Practitioner", org: "Amazon Web Services", points: [] },
   { type: "award", when: "Jul 2025", title: "Vice-Chancellor's International Scholarship", org: "University of Sydney",
     points: ["Awarded for outstanding academic achievement."] },
@@ -323,7 +323,7 @@ PUBS.forEach((p) => {
 
 /* ------------------------------------------------------------------ journey */
 const tl = $("#timeline");
-JOURNEY.forEach((j, i) => {
+[...JOURNEY].reverse().forEach((j, i) => {
   const [icon, label, color] = JTYPE[j.type];
   const hasMore = j.points.length || j.tech || j.links || j.project;
   const body = h("div", { className: "tl-body", id: `tl-body-${i}` },
@@ -401,6 +401,7 @@ const COMMANDS = [
   ...PROJECTS.filter((p) => p.live).map((p) => ({ label: `Try ${p.title} live`, hint: "Demo", run: () => { openProject(p.slug); setTab("demo"); } })),
   { label: "Toggle light / dark theme", hint: "Action", run: toggleTheme },
   { label: "Open GitHub profile", hint: "Link", run: () => window.open(GH, "_blank", "noopener") },
+  { label: "Open LinkedIn", hint: "Link", run: () => window.open("https://www.linkedin.com/in/akshat-mathur26/", "_blank", "noopener") },
 ];
 let sel = 0, shown = COMMANDS;
 function renderPalette() {
