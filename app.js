@@ -338,5 +338,9 @@ addEventListener("keydown", (e) => {
 if (!/Mac|iPhone|iPad/.test(navigator.platform)) $("#open-palette kbd").textContent = "Ctrl K";
 
 /* ------------------------------------------------------------------ deep link */
-const initial = location.hash.slice(1);
-if (PROJECTS.some((p) => p.slug === initial)) openProject(initial);
+const openFromHash = () => {
+  const slug = location.hash.slice(1);
+  if (PROJECTS.some((p) => p.slug === slug)) { if (palette.open) palette.close(); openProject(slug); }
+};
+addEventListener("hashchange", openFromHash);
+openFromHash();
