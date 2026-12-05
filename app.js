@@ -108,7 +108,7 @@ const JOURNEY = [
   { type: "award", when: "Jul 2025", title: "Vice-Chancellor's International Scholarship", org: "University of Sydney",
     points: ["Awarded for outstanding academic achievement."] },
   { type: "edu", when: "Aug 2025 – Jul 2027", title: "Master of Computer Science (Data Science & AI)", org: "University of Sydney",
-    points: ["Weighted average mark 82.5 (Distinction).", "Coursework includes data structures and algorithms, database management systems, data engineering and mobile computing."] },
+    points: ["Coursework includes data structures and algorithms, database management systems, data engineering and mobile computing."] },
   { type: "research", when: "Sep 2025 – present", title: "Research Intern: real-time fatigue detection", org: "University of Sydney", project: "augmented-athlete",
     points: ["Built a real-time pipeline in Python, OpenCV and MediaPipe Pose that computes joint kinematics from RGB-D camera input, running at 45–60 FPS.",
              "Set up a dual-view camera rig to track trunk lean and flexion, evaluating 6+ kinematic indicators against each person's baseline.",
