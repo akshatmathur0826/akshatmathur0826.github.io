@@ -16,8 +16,11 @@ const PROJECTS = [
       "Landmarks are lifted to 3D using Kalman-filtered depth, then joint modules track shoulder, elbow, trunk and squat (knee, hip) angles.",
       "Reps are segmented automatically and a fatigue score is computed from the last three completed reps.",
       "An avatar coach adapts its posture and breathing to your fatigue, with a pacing bell and an optional health bar.",
-      "Built for a user study comparing three feedback conditions (baseline, health bar, adaptive avatar); every rep is logged.",
+      "Runs at 45–60 FPS; Kalman filtering of the depth data cut live-feedback jitter by 23%.",
+      "Evaluated in a 16-participant study comparing three feedback conditions (baseline, health bar, adaptive avatar), scoring 77 on the System Usability Scale.",
+      "Published at ACM Augmented Humans 2026.",
     ],
+    extraLinks: [["ACM paper", "https://doi.org/10.1145/3795011.3797352"]],
   },
   {
     slug: "clearance", emoji: "♿", title: "Clearance", kicker: "Mobile · team project",
@@ -41,6 +44,7 @@ const PROJECTS = [
       "Three approaches built step by step in notebooks: a popularity baseline, a content-based recommender and an ML model.",
       "Asks whether “top rated” is actually a good recommendation, compared with personalised approaches.",
       "A React + Vite web app lets you explore the recommendations interactively, deployed on Vercel.",
+      "Used in a recommender systems workshop I co-delivered to 20 students for the Sydney University Data Society.",
     ],
   },
   {
@@ -86,13 +90,44 @@ const SKILLS = {
   "Tools & hardware": { Git: ["every project"], Docker: ["EatEzy"], Vercel: ["Top Rated, Really?", "EatEzy", "Data Visualization"], "OAK-D / DepthAI": ["Augmented Athlete"] },
 };
 
-const TIMELINE = [
-  { year: "Now", title: "Master of Computer Science, University of Sydney", text: "Mobile computing, data engineering, recommender systems and databases." },
-  { year: "2026", title: "Clearance · Top Rated, Really? · Grocery Agent", text: "An accessibility app built in a team of four, a recommender comparison with a live web app, and an LLM shopping agent." },
-  { year: "2025–26", title: "Augmented Athlete", text: "Real-time fatigue detection with a stereo depth camera and an adaptive avatar coach, built for a user study." },
-  { year: "2023–24", title: "EatEzy", text: "First full-stack platform: two React apps and a Dockerised Spring Boot + PostgreSQL backend." },
-  { year: "2021", title: "Frontend foundations", text: "Frontend Mentor challenges, React data visualisation, a recipe app and a WebRTC video-conferencing app." },
+const JOURNEY = [
+  { type: "edu", when: "Jul 2018 – Jun 2022", title: "Bachelor of Technology, Computer Science and Engineering", org: "SRM Institute of Science and Technology, Chennai",
+    points: ["Four-year CS degree covering algorithms, systems and software engineering."] },
+  { type: "work", when: "Jan 2022 – Jul 2022", title: "Technology Analyst Intern", org: "Morgan Stanley",
+    points: ["Automated fund subscription documents for hedge fund, real estate and commodities investments, tailoring 100+ page packs to each client's fund choice.",
+             "Increased efficiency by 60%, removing the need for an extra full-time role."],
+    tech: ["C#", "ASP.NET", "Angular", "SQL Server"] },
+  { type: "work", when: "Jul 2022 – Dec 2023", title: "Software Engineer I", org: "Verizon",
+    points: ["Built a unified analytics platform across SAP, Solution Manager and three internal apps, cutting cross-system reporting time by ~40%.",
+             "Built an NLP query system with spaCy that filters 25,000+ records from plain-text questions.",
+             "Added Elasticsearch search-as-you-type suggestions (30% faster searches) and GraphQL pagination with Redux caching (15% faster page loads)."],
+    tech: ["React", "TypeScript", "Python", "spaCy", "GraphQL", "Elasticsearch", "PostgreSQL", "Node.js"] },
+  { type: "work", when: "Jan 2024 – Jul 2025", title: "Software Engineer II", org: "Verizon",
+    points: ["Designed, built and released a lifecycle-management platform for 5,000+ servers across multiple business units.",
+             "Automated end-of-support server patching with Ansible and Jenkins, cutting manual effort by 70%.",
+             "Built an LLM-powered infrastructure visibility tool that cut custodian response times by 18%.",
+             "Reviewed pull requests for two developers and raised React unit-test coverage to 70% with Jest."],
+    tech: ["React", "TypeScript", "Python", "Ansible", "Jenkins", "Jest", "LLMs"] },
+  { type: "award", when: "2022 – 2024", title: "3× Verizon Spotlight Award", org: "Verizon",
+    points: ["Recognised three times for cross-functional collaboration and delivering business-critical software."] },
+  { type: "award", when: "Jun 2025", title: "AWS Certified Cloud Practitioner", org: "Amazon Web Services", points: [] },
+  { type: "award", when: "Jul 2025", title: "Vice-Chancellor's International Scholarship", org: "University of Sydney",
+    points: ["Awarded for outstanding academic achievement."] },
+  { type: "edu", when: "Aug 2025 – Jul 2027", title: "Master of Computer Science (Data Science & AI)", org: "University of Sydney",
+    points: ["Weighted average mark 82.5 (Distinction).", "Coursework includes data structures and algorithms, database management systems, data engineering and mobile computing."] },
+  { type: "research", when: "Sep 2025 – present", title: "Research Intern: real-time fatigue detection", org: "University of Sydney", project: "augmented-athlete",
+    points: ["Built a real-time pipeline in Python, OpenCV and MediaPipe Pose that computes joint kinematics from RGB-D camera input, running at 45–60 FPS.",
+             "Set up a dual-view camera rig to track trunk lean and flexion, evaluating 6+ kinematic indicators against each person's baseline.",
+             "Applied Kalman filtering to depth data, reducing live-feedback jitter by 23%.",
+             "Ran a usability study with 16 participants, scoring 77 on the System Usability Scale (strong usability)."],
+    tech: ["Python", "OpenCV", "NumPy", "MediaPipe", "DepthAI", "Kalman filtering"] },
+  { type: "award", when: "Mar 2026 – present", title: "Technology Subcommittee, SUDATA", org: "Sydney University Data Society", project: "recsys",
+    points: ["Co-developed and delivered a recommender systems workshop for 20 students.",
+             "Owned the society website's events page and members-only admin page end to end, including role-based access control."] },
+  { type: "research", when: "2026", title: "Paper at ACM Augmented Humans 2026", org: "Okinawa, Japan", link: ["Read the paper (DOI)", "https://doi.org/10.1145/3795011.3797352"],
+    points: ["Co-authored a peer-reviewed paper on real-time fatigue detection and presented it at the conference."] },
 ];
+const JTYPE = { work: ["💼", "Work", "#38bdf8"], edu: ["🎓", "Education", "#a78bfa"], research: ["🔬", "Research", "#34d399"], award: ["🏅", "Awards & community", "#fbbf24"] };
 
 /* ------------------------------------------------------------------ helpers */
 const $ = (s, el = document) => el.querySelector(s);
@@ -200,14 +235,14 @@ PROJECTS.forEach((p) => {
 });
 
 function applyFilter(f) {
-  $$(".chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === f));
+  $$(".chip:not(.jchip)").forEach((c) => c.classList.toggle("active", c.dataset.filter === f));
   $$(".card").forEach((c) => {
     const show = f === "all" || c.dataset.filters.split(" ").includes(f);
     c.classList.toggle("hidden", !show);
     if (show) { c.classList.remove("fade-in"); void c.offsetWidth; c.classList.add("fade-in", "in"); }
   });
 }
-$$(".chip").forEach((c) => c.addEventListener("click", () => applyFilter(c.dataset.filter)));
+$$(".chip:not(.jchip)").forEach((c) => c.addEventListener("click", () => applyFilter(c.dataset.filter)));
 $$(".focus-card").forEach((c) => c.addEventListener("click", () => { applyFilter(c.dataset.filter); $("#projects").scrollIntoView(); }));
 
 /* ------------------------------------------------------------------ modal */
@@ -256,9 +291,37 @@ Object.entries(SKILLS).forEach(([group, items]) => {
       h("span", { className: "skill", tabIndex: 0, textContent: name }, h("span", { className: "tip", role: "tooltip", textContent: `Used in: ${used.join(", ")}` }))))));
 });
 
-/* ------------------------------------------------------------------ timeline */
+/* ------------------------------------------------------------------ journey */
 const tl = $("#timeline");
-TIMELINE.forEach((t) => tl.append(h("li", { className: "tl-item reveal" }, h("span", { className: "tl-year", textContent: t.year }), h("h3", { textContent: t.title }), h("p", { textContent: t.text }))));
+JOURNEY.forEach((j, i) => {
+  const [icon, label, color] = JTYPE[j.type];
+  const hasMore = j.points.length || j.tech || j.link || j.project;
+  const body = h("div", { className: "tl-body", id: `tl-body-${i}` },
+    j.points.length ? h("ul", {}, j.points.map((p) => h("li", { textContent: p }))) : "",
+    j.tech ? h("div", { className: "tags" }, j.tech.map((t) => h("span", { className: "tag", textContent: t }))) : "",
+    j.link ? h("a", { className: "tl-link", href: j.link[1], target: "_blank", rel: "noopener", textContent: `${j.link[0]} ↗` }) : "",
+    j.project ? h("button", { className: "tl-link", type: "button", textContent: "See the related project →", onclick: () => openProject(j.project) }) : "");
+  const head = h("button", { className: "tl-head", type: "button", ariaExpanded: "false" },
+    h("span", { className: "tl-meta" }, h("span", { className: "tl-type", textContent: `${icon} ${label}` }), h("span", { className: "tl-year", textContent: j.when })),
+    h("span", { className: "tl-title", textContent: j.title }),
+    h("span", { className: "tl-org", textContent: j.org }),
+    hasMore ? h("span", { className: "tl-toggle", ariaHidden: "true", textContent: "+" }) : "");
+  head.setAttribute("aria-controls", body.id);
+  const item = h("li", { className: "tl-item reveal" }, head, body);
+  item.dataset.type = j.type;
+  item.style.setProperty("--jc", color);
+  if (hasMore) head.addEventListener("click", () => {
+    const open = item.classList.toggle("open");
+    head.setAttribute("aria-expanded", open);
+  });
+  tl.append(item);
+});
+$$(".jchip").forEach((c) => c.addEventListener("click", () => {
+  const f = c.dataset.jfilter;
+  $$(".jchip").forEach((x) => x.classList.toggle("active", x === c));
+  $$(".tl-item").forEach((it) => it.classList.toggle("hidden", f !== "all" && it.dataset.type !== f));
+  onScroll();
+}));
 
 /* ------------------------------------------------------------------ scroll effects */
 const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.12 });
@@ -303,7 +366,7 @@ if (finePointer && !reduceMotion) {
 /* ------------------------------------------------------------------ command palette */
 const palette = $("#palette"), pInput = $("#palette-input"), pList = $("#palette-list");
 const COMMANDS = [
-  ...["about", "projects", "skills", "journey", "contact"].map((id) => ({ label: id[0].toUpperCase() + id.slice(1), hint: "Section", run: () => $(`#${id}`).scrollIntoView() })),
+  ...["about", "journey", "projects", "skills", "contact"].map((id) => ({ label: id[0].toUpperCase() + id.slice(1), hint: "Section", run: () => $(`#${id}`).scrollIntoView() })),
   ...PROJECTS.map((p) => ({ label: `${p.emoji} ${p.title}`, hint: "Project", run: () => openProject(p.slug) })),
   ...PROJECTS.filter((p) => p.live).map((p) => ({ label: `Try ${p.title} live`, hint: "Demo", run: () => { openProject(p.slug); setTab("demo"); } })),
   { label: "Toggle light / dark theme", hint: "Action", run: toggleTheme },
