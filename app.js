@@ -200,7 +200,7 @@ const navLinks = [...document.querySelectorAll(".rail-nav a")];
 const targets = navLinks.map((a) => $(a.getAttribute("href")));
 const mark = () => {
   let on = 0;
-  targets.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) on = i; });
+  targets.forEach((s, i) => { if (s.getBoundingClientRect().top < 120) on = i; });
   if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) on = targets.length - 1;
   navLinks.forEach((a, i) => (i === on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
 };
