@@ -1,192 +1,312 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Akshat Mathur · Data, ML, Computer Vision &amp; Mobile</title>
-  <meta name="description" content="Portfolio of Akshat Mathur, Master of Computer Science student at the University of Sydney: data engineering, machine learning, computer vision and mobile development." />
-  <meta property="og:title" content="Akshat Mathur · Portfolio" />
-  <meta property="og:description" content="Data engineering, machine learning, computer vision and mobile development." />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%2338bdf8'/><stop offset='.5' stop-color='%23a78bfa'/><stop offset='1' stop-color='%23f472b6'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23g)'/><text x='32' y='42' font-family='Arial' font-weight='800' font-size='26' text-anchor='middle' fill='white'>AM</text></svg>" />
-  <script>
-    // set theme before paint to avoid a flash
-    (function () {
-      var saved = localStorage.getItem("theme");
-      var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
-      document.documentElement.dataset.theme = saved || (prefersLight ? "light" : "dark");
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <title>Akshat Mathur, software engineer and computer vision researcher</title>
+  <meta name="description" content="Akshat Mathur is a full-stack engineer (three years at Verizon) researching real-time computer vision at the University of Sydney. Projects, papers and experience." />
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="color-scheme" content="dark" />
+  <meta property="og:title" content="Akshat Mathur" />
+  <meta property="og:description" content="Full-stack engineer researching real-time computer vision. Working demos, papers and code." />
+  <meta property="og:url" content="https://akshatmathur0826.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%230B0D10'/><path d='M8 25 L15 17 L11 9 M15 17 L24 14' fill='none' stroke='%23E6EDF3' stroke-width='2.5'/><circle cx='15' cy='17' r='3.5' fill='%2338BDF8'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
-  <div class="progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
+  <a class="skip" href="#work">Skip to projects</a>
 
-  <header class="nav">
-    <a class="brand" href="#top" aria-label="Back to top"><span class="brand-mark">AM</span><span class="brand-name">Akshat Mathur</span></a>
-    <nav class="nav-links" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#journey">Journey</a>
-      <a href="#publications">Publications</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="nav-actions">
-      <button class="kbd-btn" id="open-palette" aria-label="Open command palette"><span>Search</span><kbd>⌘K</kbd></button>
-      <button class="icon-btn" id="theme-toggle" aria-label="Toggle light and dark theme">
-        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1.5 12h3M19.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <main id="top">
-    <!-- HERO -->
-    <section class="hero">
-      <canvas id="net" aria-hidden="true"></canvas>
-      <div class="hero-inner">
-        <p class="eyebrow reveal">Master of Computer Science · University of Sydney</p>
-        <h1 class="hero-title reveal">Akshat Mathur</h1>
-        <p class="hero-role reveal">Software engineer &amp; AI researcher</p>
-        <p class="hero-sub reveal">I <span class="typed" id="typed" aria-live="polite">ship full-stack products, end to end</span><span class="caret" aria-hidden="true"></span></p>
-        <div class="hero-cta reveal">
-          <a class="btn primary magnetic" href="#projects">See my projects</a>
-          <a class="btn ghost magnetic" href="https://github.com/akshatmathur0826" target="_blank" rel="noopener">
-            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
-            GitHub
-          </a>
-          <a class="btn ghost magnetic" href="https://www.linkedin.com/in/akshat-mathur26/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
-            LinkedIn
-          </a>
-        </div>
-        <ul class="hero-stats reveal" aria-label="At a glance">
-          <li><strong data-count="3">0</strong><span>years at Verizon</span></li>
-          <li><strong data-count="3">0</strong><span>ACM publications</span></li>
-          <li><strong data-count="6">0</strong><span>featured projects</span></li>
-        </ul>
+  <div class="shell">
+    <header class="rail">
+      <div class="rail-top">
+        <h1>Akshat Mathur</h1>
+        <p class="role">Full-stack engineer, now researching real&#8209;time computer vision.</p>
+        <p class="status"><span class="dot" aria-hidden="true"></span>Research intern, University of Sydney</p>
       </div>
-      <a class="scroll-hint" href="#about" aria-label="Scroll to About"><span></span></a>
-    </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2 class="section-title reveal"><span class="num">01</span> About</h2>
-      <div class="about-grid">
-        <div class="about-text reveal">
-          <p>I'm a software engineer in the final year of a <b>Master of Computer Science (Data Science &amp; AI)</b> at the University of Sydney.</p>
-          <p>Before my master's, I spent <b>three years at Verizon</b> building full-stack platforms in TypeScript, React and Python.</p>
-          <p>Now I'm a <b>research intern at USyd</b>, building a real-time system that detects fatigue during strength training from depth-camera video. The research has led to <b>three ACM publications</b> so far, at Augmented Humans 2026, where I presented in Okinawa, Japan, and at VRST 2026.</p>
-          <p class="about-muted">I enjoy taking an idea all the way to something people use, whether that's an internal platform, a research prototype or a workshop for other students.</p>
-        </div>
-        <div class="about-side">
-          <div class="focus-grid">
-            <button class="focus-card reveal" data-filter="web"><span class="focus-icon">🧩</span><b>Full-stack development</b><small>TypeScript, React, Node.js, GraphQL</small></button>
-            <button class="focus-card reveal" data-filter="cv"><span class="focus-icon">👁️</span><b>Computer vision</b><small>Pose tracking, depth, Kalman filtering</small></button>
-            <button class="focus-card reveal" data-filter="ml"><span class="focus-icon">🧠</span><b>Machine learning &amp; NLP</b><small>Recommenders, LLM agents, spaCy</small></button>
-            <button class="focus-card reveal" data-filter="data"><span class="focus-icon">🗄️</span><b>Data engineering</b><small>SQL, PostgreSQL, Elasticsearch</small></button>
-          </div>
-          <p class="focus-hint reveal">Click an area to see related projects.</p>
-        </div>
-      </div>
-      <ul class="highlights reveal" aria-label="Highlights">
-        <li><span>📄</span><div><b>3 ACM publications</b><small>Augmented Humans 2026 · VRST 2026</small></div></li>
-        <li><span>🏅</span><div><b>Vice-Chancellor's International Scholarship</b><small>University of Sydney, 2025</small></div></li>
-        <li><span>⭐</span><div><b>3× Verizon Spotlight Award</b><small>Cross-functional delivery, 2022–2024</small></div></li>
-        <li><span>☁️</span><div><b>AWS Certified Cloud Practitioner</b><small>June 2025</small></div></li>
+      <nav class="rail-nav" aria-label="Sections">
+        <a href="#work">Projects</a>
+        <a href="#publications">Papers</a>
+        <a href="#experience">Experience</a>
+        <a href="#education">Education and awards</a>
+        <a href="#skills">Skills</a>
+      </nav>
+
+      <ul class="rail-links">
+        <li><a href="https://github.com/akshatmathur0826">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/akshat-mathur26/">LinkedIn</a></li>
+        <li><a href="https://scholar.google.com/citations?user=QtfPpagAAAAJ&amp;hl=en">Google Scholar</a></li>
       </ul>
-    </section>
+    </header>
 
-    <!-- JOURNEY -->
-    <section id="journey" class="section">
-      <h2 class="section-title reveal"><span class="num">02</span> Journey</h2>
-      <p class="section-lead reveal">From a CS degree in Chennai to enterprise software at Verizon to published research in Sydney.</p>
-      <div class="filters reveal" role="toolbar" aria-label="Filter journey">
-        <button class="chip jchip active" data-jfilter="all">Everything</button>
-        <button class="chip jchip" data-jfilter="work">💼 Work</button>
-        <button class="chip jchip" data-jfilter="edu">🎓 Education</button>
-        <button class="chip jchip" data-jfilter="research">🔬 Research</button>
-        <button class="chip jchip" data-jfilter="award">🏅 Awards &amp; community</button>
-      </div>
-      <ol class="timeline" id="timeline"></ol>
-    </section>
+    <main class="stream">
 
-    <!-- PUBLICATIONS -->
-    <section id="publications" class="section">
-      <h2 class="section-title reveal"><span class="num">03</span> Publications</h2>
-      <p class="section-lead reveal">Peer-reviewed papers from my research at the University of Sydney. Also on <a href="https://scholar.google.com/citations?user=QtfPpagAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a></p>
-      <ol class="pubs" id="pubs"></ol>
-    </section>
+      <section id="work" aria-label="Projects">
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section">
-      <h2 class="section-title reveal"><span class="num">04</span> Projects</h2>
-      <div class="filters reveal" role="toolbar" aria-label="Filter projects">
-        <button class="chip active" data-filter="all">All</button>
-        <button class="chip" data-filter="ml">ML &amp; AI</button>
-        <button class="chip" data-filter="cv">Computer vision</button>
-        <button class="chip" data-filter="data">Data</button>
-        <button class="chip" data-filter="mobile">Mobile</button>
-        <button class="chip" data-filter="web">Web</button>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
+        <article class="entry" id="augmented-athlete">
+          <div class="entry-head">
+            <h2>Augmented Athlete</h2>
+            <p>Watches you lift through a depth camera, works out when you are tiring, and coaches you through an avatar.</p>
+          </div>
 
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <h2 class="section-title reveal"><span class="num">05</span> Skills</h2>
-      <p class="section-lead reveal">Hover a skill to see which projects use it.</p>
-      <div class="skills" id="skills-grid"></div>
-    </section>
+          <figure class="bench" id="pose">
+            <div class="pose-grid">
+              <canvas id="pose-figure" role="img" aria-label="Animated side view of a person squatting with a barbell. Faint lines show noisy joint positions; solid lines show the filtered result."></canvas>
+              <div class="pose-side">
+                <dl class="readout">
+                  <div><dt>Knee flexion</dt><dd id="r-knee">0°</dd></div>
+                  <div><dt>Reps</dt><dd id="r-reps">0</dd></div>
+                  <div><dt>Error, raw</dt><dd id="r-raw">0.0 px</dd></div>
+                  <div><dt>Error, filtered</dt><dd id="r-fil">0.0 px</dd></div>
+                </dl>
+                <canvas id="pose-trace" role="img" aria-label="Knee angle over the last six seconds, raw and filtered."></canvas>
+              </div>
+            </div>
+            <div class="controls">
+              <label class="slider" for="noise"><span>Sensor noise</span><input id="noise" type="range" min="0" max="16" step="1" value="7" /><output id="noise-out" for="noise">7 px</output></label>
+              <button type="button" class="btn" id="pose-play">Pause</button>
+            </div>
+            <figcaption>Turn up the noise. A Kalman filter in your browser is recovering the skeleton from bad joint positions, the way the project steadies its depth readings. The squat is simulated, not study data.</figcaption>
+          </figure>
 
-    <!-- CONTACT -->
-    <section id="contact" class="section contact">
-      <h2 class="section-title reveal"><span class="num">06</span> Let's connect</h2>
-      <p class="section-lead reveal">Connect with me on LinkedIn, see what I'm building on GitHub, or read my papers on Google Scholar.</p>
-      <div class="hero-cta reveal">
-        <a class="btn primary big magnetic" href="https://www.linkedin.com/in/akshat-mathur26/" target="_blank" rel="noopener">LinkedIn →</a>
-        <a class="btn ghost big magnetic" href="https://github.com/akshatmathur0826" target="_blank" rel="noopener">GitHub →</a>
-        <a class="btn ghost big magnetic" href="https://scholar.google.com/citations?user=QtfPpagAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar →</a>
-      </div>
-    </section>
-  </main>
+          <div class="entry-body">
+            <dl class="meta">
+              <div><dt>When</dt><dd>2025–2026</dd></div>
+              <div><dt>Stack</dt><dd>Python, OpenCV, MediaPipe, DepthAI</dd></div>
+              <div><dt>Hardware</dt><dd>OAK-D Pro Wide</dd></div>
+            </dl>
+            <div>
+              <ul class="facts">
+                <li>Runs at 45–60 FPS on live colour and depth video.</li>
+                <li>Filtering the depth data cut jitter in the live feedback by 23%.</li>
+                <li>Tested with 16 people, scoring 77 on the System Usability Scale.</li>
+              </ul>
+              <p class="links"><a href="https://github.com/akshatmathur0826/fatigueDetectionInSportPlayers">Code</a><a href="https://doi.org/10.1145/3795011.3797352">Augmented Humans paper</a><a href="https://doi.org/10.1145/3822517.3849957">VRST paper</a></p>
+            </div>
+          </div>
+        </article>
 
-  <footer class="footer">
-    <p>Built with plain HTML, CSS and JavaScript · <a href="https://github.com/akshatmathur0826/akshatmathur0826.github.io">source</a></p>
-  </footer>
+        <article class="entry" id="clearance">
+          <div class="entry-head">
+            <h2>Clearance</h2>
+            <p>Measures how accessible a building entrance is, using only the phone in your pocket.</p>
+          </div>
 
-  <!-- PROJECT MODAL -->
-  <dialog class="modal" id="modal" aria-labelledby="modal-title">
-    <div class="modal-inner">
-      <button class="icon-btn modal-close" id="modal-close" aria-label="Close">✕</button>
-      <div class="modal-head">
-        <span class="modal-emoji" id="modal-emoji"></span>
-        <div>
-          <p class="kicker" id="modal-kicker"></p>
-          <h3 id="modal-title"></h3>
+          <figure class="bench" id="ramp">
+            <svg id="ramp-svg" viewBox="0 0 800 250" role="img" aria-label="A ramp with a phone resting on it. The slope follows the slider.">
+              <line class="ln faint" x1="40" y1="210" x2="760" y2="210" />
+              <path class="limit" id="ramp-limit" d="" />
+              <text class="svg-label" id="ramp-limit-label" x="760" y="150" text-anchor="end">1:14 limit</text>
+              <path class="ln" id="ramp-line" d="" />
+              <g id="ramp-phone"><rect class="phone" x="-46" y="-13" width="92" height="12" rx="3" /><circle class="acc" cx="34" cy="-7" r="2.5" /></g>
+            </svg>
+            <div class="controls">
+              <label class="slider" for="angle"><span>Ramp angle</span><input id="angle" type="range" min="0.5" max="12" step="0.1" value="3.6" /><output id="angle-out" for="angle">3.6°</output></label>
+              <p class="verdict" aria-live="polite"><strong id="ramp-ratio">1:16</strong><span id="ramp-verdict">Within the standard</span></p>
+            </div>
+            <figcaption>Rest the phone on a ramp and the app turns its tilt into a gradient, then checks it against 1:14, the limit in the Australian standard AS 1428.1.</figcaption>
+          </figure>
+
+          <div class="entry-body">
+            <dl class="meta">
+              <div><dt>When</dt><dd>2026</dd></div>
+              <div><dt>Stack</dt><dd>React Native, Expo, TypeScript, Firebase</dd></div>
+              <div><dt>Team</dt><dd>Four people</dd></div>
+            </dl>
+            <div>
+              <ul class="facts">
+                <li>Doorway width comes from two points on the live AR camera view.</li>
+                <li>Readings taken offline wait on the phone and upload later.</li>
+                <li>Two confirmations mark a venue as verified on the shared map.</li>
+              </ul>
+              <p class="links"><a href="https://github.com/akshatmathur0826/clearance">Code</a></p>
+            </div>
+          </div>
+        </article>
+
+        <article class="entry" id="recsys">
+          <div class="entry-head">
+            <h2>Top Rated, Really?</h2>
+            <p>Shows why sorting by average rating recommends films almost nobody has seen.</p>
+          </div>
+
+          <figure class="bench" id="rank">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Rank</th><th scope="col">Film</th><th scope="col" class="n">Ratings</th><th scope="col" class="n">Score</th></tr></thead>
+                <tbody id="rank-body"></tbody>
+              </table>
+            </div>
+            <div class="controls">
+              <label class="slider" for="prior"><span>Average votes added</span><input id="prior" type="range" min="0" max="8" step="1" value="0" /><output id="prior-out" for="prior">0</output></label>
+              <p class="verdict" aria-live="polite"><span id="rank-note"></span></p>
+            </div>
+            <figcaption>Drag to give every film some average votes before ranking. Obscure five-star films drop out and the classics surface. Data: MovieLens 1M, GroupLens; 1,000,209 ratings of 3,706 films.</figcaption>
+          </figure>
+
+          <div class="entry-body">
+            <dl class="meta">
+              <div><dt>When</dt><dd>2026</dd></div>
+              <div><dt>Stack</dt><dd>Python, Jupyter, React, Vite</dd></div>
+              <div><dt>Used in</dt><dd>SUDATA workshop</dd></div>
+            </dl>
+            <div>
+              <ul class="facts">
+                <li>Compares popularity, content-based and machine-learning recommenders.</li>
+                <li>Every ranking is computed in the browser from the raw ratings.</li>
+                <li>I co-taught the workshop to 20 students at the Sydney University Data Society.</li>
+              </ul>
+              <p class="links"><a href="https://recsys-topaz.vercel.app">Open the app</a><a href="https://github.com/akshatmathur0826/recsys">Code</a></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="more">
+          <h2>More projects</h2>
+          <ul class="rows">
+            <li id="grocery-agent">
+              <span class="when">2026</span>
+              <div>
+                <h3>Grocery Agent</h3>
+                <p>Reads a photo of a handwritten shopping list, matches the items to products and predicts what you are about to run out of.</p>
+                <p class="stack">Python, Flask, LangChain, Gemini</p>
+              </div>
+              <p class="links"><a href="https://github.com/akshatmathur0826/groceryAgent">Code</a></p>
+            </li>
+            <li id="eatezy">
+              <span class="when">2023–2024</span>
+              <div>
+                <h3>EatEzy</h3>
+                <p>Food ordering for shopping malls: a customer app, a restaurant app and the backend behind both.</p>
+                <p class="stack">React, Java, Spring Boot, PostgreSQL, Docker</p>
+              </div>
+              <p class="links"><a href="https://eatezy.vercel.app">Open the app</a><a href="https://github.com/akshatmathur0826/eatezy">Code</a><a href="https://github.com/akshatmathur0826/eatezyBackend">Backend code</a></p>
+            </li>
+            <li id="dataviz">
+              <span class="when">2021</span>
+              <div>
+                <h3>Sensor data charts</h3>
+                <p>Air-quality and wind readings charted for each device. One of my first React projects.</p>
+                <p class="stack">React, JavaScript</p>
+              </div>
+              <p class="links"><a href="https://data-visualization-using-react-js1.vercel.app/">Open the app</a><a href="https://github.com/akshatmathur0826/Data-Visualization-using-ReactJS">Code</a></p>
+            </li>
+          </ul>
         </div>
-      </div>
-      <p class="modal-desc" id="modal-desc"></p>
-      <div class="modal-tabs" role="tablist">
-        <button role="tab" class="tab active" data-tab="how" aria-selected="true">How it works</button>
-        <button role="tab" class="tab" data-tab="demo" id="demo-tab" aria-selected="false">Try it live</button>
-      </div>
-      <div class="tab-panel" id="panel-how"><ul id="modal-how"></ul><div class="tags" id="modal-tags"></div></div>
-      <div class="tab-panel" id="panel-demo" hidden>
-        <div class="demo-frame"><div class="demo-bar"><i></i><i></i><i></i><span id="demo-url"></span></div><iframe id="demo-iframe" title="Live demo" loading="lazy"></iframe></div>
-      </div>
-      <div class="modal-links" id="modal-links"></div>
-    </div>
-  </dialog>
+      </section>
 
-  <!-- COMMAND PALETTE -->
-  <dialog class="palette" id="palette" aria-label="Command palette">
-    <input id="palette-input" type="text" placeholder="Jump to a section or project…" autocomplete="off" aria-label="Search" />
-    <ul id="palette-list" role="listbox"></ul>
-    <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
-  </dialog>
+      <section class="block" id="publications">
+        <h2>Papers</h2>
+        <ul class="rows">
+          <li>
+            <span class="when">Nov 2026</span>
+            <div>
+              <h3><a href="https://doi.org/10.1145/3822517.3849957">A Self-mirroring Avatar for Real-Time Vision-Based Fatigue Detection and Feedback in Strength Training</a></h3>
+              <p><b>Akshat Mathur</b>, Katia Bourahmoune, Karlos Ishac</p>
+              <p class="stack">ACM VRST 2026, first author</p>
+            </div>
+            <p class="links"><button type="button" class="copy" data-cite="Akshat Mathur, Katia Bourahmoune, and Karlos Ishac. 2026. A Self-mirroring Avatar for Real-Time Vision-Based Fatigue Detection and Feedback in Strength Training. In Proceedings of the 32nd ACM Symposium on Virtual Reality Software and Technology. https://doi.org/10.1145/3822517.3849957">Copy citation</button></p>
+          </li>
+          <li>
+            <span class="when">Mar 2026</span>
+            <div>
+              <h3><a href="https://doi.org/10.1145/3795011.3797352">Augmented Athlete: Real-Time Fatigue Detection and Embodied Avatar Coaching in Strength Training</a></h3>
+              <p><b>Akshat Mathur</b>, Katia Bourahmoune, Karlos Ishac</p>
+              <p class="stack">ACM Augmented Humans 2026, first author, presented in Okinawa</p>
+            </div>
+            <p class="links"><button type="button" class="copy" data-cite="Akshat Mathur, Katia Bourahmoune, and Karlos Ishac. 2026. Augmented Athlete: Real-Time Fatigue Detection and Embodied Avatar Coaching in Strength Training. In Proceedings of the Augmented Humans International Conference 2026. https://doi.org/10.1145/3795011.3797352">Copy citation</button></p>
+          </li>
+          <li>
+            <span class="when">Mar 2026</span>
+            <div>
+              <h3><a href="https://doi.org/10.1145/3795011.3797362">Personality Matters: Evaluating Avatar Personas as Social Interfaces for Japanese Language Learning</a></h3>
+              <p>Wenxi Ma, Zhenyu Li, <b>Akshat Mathur</b>, Katia Bourahmoune, Karlos Ishac</p>
+              <p class="stack">ACM Augmented Humans 2026, co-author</p>
+            </div>
+            <p class="links"><button type="button" class="copy" data-cite="Wenxi Ma, Zhenyu Li, Akshat Mathur, Katia Bourahmoune, and Karlos Ishac. 2026. Personality Matters: Evaluating Avatar Personas as Social Interfaces for Japanese Language Learning. In Proceedings of the Augmented Humans International Conference 2026. https://doi.org/10.1145/3795011.3797362">Copy citation</button></p>
+          </li>
+        </ul>
+      </section>
 
-  <script src="app.js?v=8"></script>
+      <section class="block" id="experience">
+        <h2>Experience</h2>
+        <ul class="rows">
+          <li>
+            <span class="when">Mar 2026–now</span>
+            <div>
+              <h3>Technology subcommittee, Sydney University Data Society</h3>
+              <p>Built the events system for the society website, from database and API to the admin editor and public calendar.</p>
+              <p class="stack">Astro, React, Prisma, PostgreSQL</p>
+            </div>
+            <p class="links"><a href="https://sudata-website.vercel.app">Open the site</a><a href="https://github.com/kolonel-git/SUDATA-Website">Code</a></p>
+          </li>
+          <li>
+            <span class="when">Sep 2025–now</span>
+            <div>
+              <h3>Research intern, University of Sydney</h3>
+              <p>Built Augmented Athlete, the fatigue detection system at the top of this page, and ran its user study.</p>
+              <p class="stack">Python, OpenCV, NumPy, MediaPipe, DepthAI</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Jan 2024–Jul 2025</span>
+            <div>
+              <h3>Software Engineer II, Verizon</h3>
+              <p>Built a server lifecycle-management platform and automation tooling, and reviewed code for other developers.</p>
+              <p class="stack">React, TypeScript, Python, Ansible, Jenkins, Jest</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Jul 2022–Dec 2023</span>
+            <div>
+              <h3>Software Engineer I, Verizon</h3>
+              <p>Built full-stack internal platforms, including an analytics platform and plain-language search.</p>
+              <p class="stack">React, TypeScript, Node.js, GraphQL, Elasticsearch, spaCy</p>
+            </div>
+          </li>
+          <li>
+            <span class="when">Jan–Jul 2022</span>
+            <div>
+              <h3>Technology analyst intern, Morgan Stanley</h3>
+              <p>Automated the creation of fund subscription documents.</p>
+              <p class="stack">C#, ASP.NET, Angular, SQL Server</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="block" id="education">
+        <h2>Education and awards</h2>
+        <ul class="rows tight">
+          <li><span class="when">2025–2027</span><div><h3>Master of Computer Science (Data Science and AI)</h3><p>University of Sydney</p></div></li>
+          <li><span class="when">2025</span><div><h3>Vice-Chancellor’s International Scholarship</h3><p>University of Sydney</p></div></li>
+          <li><span class="when">2025</span><div><h3>AWS Certified Cloud Practitioner</h3><p>Amazon Web Services</p></div></li>
+          <li><span class="when">2022–2024</span><div><h3>Spotlight Award, three times</h3><p>Verizon</p></div></li>
+          <li><span class="when">2018–2022</span><div><h3>Bachelor of Technology, Computer Science and Engineering</h3><p>SRM Institute of Science and Technology, Chennai</p></div></li>
+        </ul>
+      </section>
+
+      <section class="block" id="skills">
+        <h2>Skills</h2>
+        <dl class="skills">
+          <div><dt>Languages</dt><dd>TypeScript, Python, JavaScript, Java, C#, C++, SQL</dd></div>
+          <div><dt>Web and mobile</dt><dd>React, Redux, Angular, Node.js, NestJS, GraphQL, React Native, Flask, Spring Boot</dd></div>
+          <div><dt>Vision and ML</dt><dd>OpenCV, MediaPipe, DepthAI, Kalman filtering, scikit-learn, spaCy, LangChain</dd></div>
+          <div><dt>Data</dt><dd>PostgreSQL, SQL Server, Elasticsearch, Firebase, Prisma</dd></div>
+          <div><dt>Delivery</dt><dd>Docker, Jenkins, Ansible, Jest, Git, Vercel</dd></div>
+        </dl>
+      </section>
+
+      <footer class="foot">
+        <p>Want to work together? <a href="https://www.linkedin.com/in/akshat-mathur26/">Message me on LinkedIn</a></p>
+        <p class="stack"><a href="https://github.com/akshatmathur0826/akshatmathur0826.github.io">Source for this page</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js?v=9"></script>
 </body>
 </html>

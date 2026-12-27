@@ -2,4 +2,12 @@
 
 Portfolio: https://akshatmathur0826.github.io
 
-Plain HTML, CSS and JavaScript, with no build step. Edit `app.js` to change projects, skills or the timeline.
+Plain HTML, CSS and JavaScript, with no build step.
+
+- `index.html`: all the content
+- `styles.css`: layout and the four colour tokens
+- `app.js`: the three demos (pose filter, ramp gradient, film ranking)
+
+After changing the CSS or JavaScript, raise the `?v=` number in `index.html` so browsers load the new file.
+
+Film ratings come from [MovieLens 1M](https://grouplens.org/datasets/movielens/1m/) by GroupLens.
