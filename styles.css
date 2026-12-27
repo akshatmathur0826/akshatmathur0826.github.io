@@ -44,6 +44,12 @@ h1 { font-size: 46px; line-height: 1.02; letter-spacing: -.035em; font-weight: 7
 .rail-nav a[aria-current]::after { content: ""; position: absolute; right: 24px; top: 50%; width: 7px; height: 7px; margin-top: -3px; border-radius: 50%; background: var(--accent); }
 .rail-links { margin-top: auto; display: grid; gap: 6px; font-size: 15px; }
 
+/* ---------- intro ---------- */
+.intro { padding: 44px var(--gutter) 48px; border-bottom: 1px solid var(--line); }
+.intro h2 { max-width: 20ch; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.intro p { max-width: 64ch; margin-top: 14px; font-size: 17px; color: var(--muted); text-wrap: pretty; }
+.intro h2 + p { margin-top: 22px; }
+
 /* ---------- featured projects ---------- */
 .entry, .more, .block, .foot { padding: 56px var(--gutter); border-bottom: 1px solid var(--line); }
 .entry:first-child { padding-top: 44px; }

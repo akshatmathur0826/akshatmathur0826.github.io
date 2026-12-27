@@ -208,5 +208,5 @@ addEventListener("scroll", mark, { passive: true });
 mark();
 
 // Links to the old page's sections still land somewhere sensible.
-const MOVED = { "#journey": "#experience", "#projects": "#work", "#about": "#work", "#contact": "#skills" };
+const MOVED = { "#journey": "#experience", "#projects": "#work", "#contact": "#skills" };
 if (MOVED[location.hash]) location.replace(MOVED[location.hash]);
