@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <a class="skip" href="#work">Skip to projects</a>
@@ -172,38 +172,44 @@
           </div>
         </article>
 
-        <div class="more">
-          <h2>More projects</h2>
-          <ul class="rows">
-            <li id="grocery-agent">
-              <span class="when">2026</span>
-              <div>
-                <h3>Grocery Agent</h3>
-                <p>Reads a photo of a handwritten shopping list, matches the items to products and predicts what you are about to run out of.</p>
-                <p class="stack">Python, Flask, LangChain, Gemini</p>
-              </div>
+        <article class="entry" id="grocery-agent">
+          <div class="entry-head">
+            <h2>Grocery Agent</h2>
+            <p>An AI shopping assistant that reads handwritten lists, remembers favourite brands and predicts what is about to run out.</p>
+          </div>
+
+          <figure class="bench" id="restock">
+            <div class="table-wrap">
+              <table class="restock">
+                <thead><tr><th scope="col">Item</th><th scope="col">Usual brand</th><th scope="col">Estimated left</th><th scope="col" class="n">Status</th></tr></thead>
+                <tbody id="restock-body"></tbody>
+              </table>
+            </div>
+            <div class="controls">
+              <label class="slider" for="days"><span>Days ahead</span><input id="days" type="range" min="0" max="21" step="1" value="5" /><output id="days-out" for="days">5</output></label>
+              <p class="verdict" aria-live="polite"><span id="restock-note"></span></p>
+            </div>
+            <figcaption>Move forward in time and watch the pantry run down. The agent learns how often each item is bought and suggests it again once that gap has passed. This uses the project’s sample order history.</figcaption>
+          </figure>
+
+          <div class="entry-body">
+            <dl class="meta">
+              <div><dt>When</dt><dd>2026</dd></div>
+              <div><dt>Stack</dt><dd>Python, Flask, LangChain, Gemini</dd></div>
+              <div><dt>Data</dt><dd>PostgreSQL</dd></div>
+            </dl>
+            <div>
+              <ul class="facts">
+                <li>Turns a photo of a handwritten list into matched products, using Gemini to read the writing.</li>
+                <li>Learns from past orders to suggest the brand bought most often for each item.</li>
+                <li>Takes several items in one sentence, such as “milk, eggs and bread”, and catches misspelled searches.</li>
+              </ul>
               <p class="links"><a href="https://github.com/akshatmathur0826/groceryAgent">Code</a></p>
-            </li>
-            <li id="eatezy">
-              <span class="when">2023–2024</span>
-              <div>
-                <h3>EatEzy</h3>
-                <p>Food ordering for shopping malls: a customer app, a restaurant app and the backend behind both.</p>
-                <p class="stack">React, Java, Spring Boot, PostgreSQL, Docker</p>
-              </div>
-              <p class="links"><a href="https://eatezy.vercel.app">Open the app</a><a href="https://github.com/akshatmathur0826/eatezy">Code</a><a href="https://github.com/akshatmathur0826/eatezyBackend">Backend code</a></p>
-            </li>
-            <li id="dataviz">
-              <span class="when">2021</span>
-              <div>
-                <h3>Sensor data charts</h3>
-                <p>Air-quality and wind readings charted for each device. One of my first React projects.</p>
-                <p class="stack">React, JavaScript</p>
-              </div>
-              <p class="links"><a href="https://data-visualization-using-react-js1.vercel.app/">Open the app</a><a href="https://github.com/akshatmathur0826/Data-Visualization-using-ReactJS">Code</a></p>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </div>
+        </article>
+
+        <p class="earlier">Earlier work: <a id="eatezy" href="https://eatezy.vercel.app">EatEzy</a>, food ordering for shopping malls (2023–2024), and <a id="dataviz" href="https://data-visualization-using-react-js1.vercel.app/">Sensor data charts</a> (2021)</p>
       </section>
 
       <section class="block" id="publications">
@@ -321,6 +327,6 @@
     </main>
   </div>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

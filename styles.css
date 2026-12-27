@@ -51,7 +51,7 @@ h1 { font-size: 46px; line-height: 1.02; letter-spacing: -.035em; font-weight: 7
 .intro h2 + p { margin-top: 22px; }
 
 /* ---------- featured projects ---------- */
-.entry, .more, .block, .foot { padding: 56px var(--gutter); border-bottom: 1px solid var(--line); }
+.entry, .block, .foot { padding: 56px var(--gutter); border-bottom: 1px solid var(--line); }
 .entry:first-child { padding-top: 44px; }
 .entry-head { max-width: 680px; margin-bottom: 28px; }
 h2 { font-size: 30px; line-height: 1.15; letter-spacing: -.025em; font-weight: 700; }
@@ -106,6 +106,15 @@ th:first-child { width: 78px; } th:nth-child(3), th:nth-child(4) { width: 104px;
 td:not(:nth-child(2)) { font: 400 14px var(--mono); font-variant-numeric: tabular-nums; }
 .n { text-align: right; }
 
+.restock th:first-child { width: 25%; } .restock th:nth-child(2) { width: 27%; } .restock th:nth-child(3) { width: auto; } .restock th:nth-child(4) { width: 136px; }
+.restock td:first-child { font: 500 15px var(--sans); }
+.restock td:nth-child(2) { color: var(--muted); }
+.restock .due { color: var(--ink); font-weight: 500; }
+.restock td:not(.due):last-child { color: var(--muted); }
+.level { display: block; height: 8px; border: 1px solid var(--line); }
+.level i { display: block; height: 100%; background: var(--ink); transition: width .25s; }
+.earlier { padding: 20px var(--gutter); border-bottom: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
 /* ---------- rows: papers, experience, more ---------- */
 .rows { margin-top: 28px; border-top: 1px solid var(--line); }
 .rows > li { display: grid; grid-template-columns: var(--date-col) minmax(0, 1fr); gap: 6px 24px; padding: 22px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 20px; }
@@ -152,7 +161,7 @@ h3 { font-size: 17px; line-height: 1.45; font-weight: 600; letter-spacing: -.01e
   .rail-nav a[aria-current]::after { content: none; }
 }
 @media (max-width: 600px) {
-  .entry, .more, .block, .foot { padding-block: 40px; }
+  .entry, .block, .foot { padding-block: 40px; }
   .entry:first-child { padding-top: 32px; }
   h2 { font-size: 26px; }
   .entry-head p { font-size: 17px; }
@@ -170,7 +179,9 @@ h3 { font-size: 17px; line-height: 1.45; font-weight: 600; letter-spacing: -.01e
   td { white-space: normal; line-height: 1.35; }
   th:first-child, td:first-child { padding-left: 20px; } th:last-child, td:last-child { padding-right: 20px; }
   th:first-child { width: 62px; } th:nth-child(3) { width: 76px; } th:nth-child(4) { width: 72px; }
+  .restock th:nth-child(2), .restock td:nth-child(2) { display: none; }
+  .restock th:first-child { width: 34%; } .restock th:nth-child(4) { width: 116px; }
   .rows > li, .skills > div { grid-template-columns: 1fr; }
   .rows .links { grid-column: 1; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .level i { transition: none; } }

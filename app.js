@@ -190,6 +190,39 @@ const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   input.addEventListener("input", update); update();
 })();
 
+/* ------------------------------------------------------------------
+   Grocery Agent: the project's restock rule on its sample orders.
+   An item is due once the days since the last order reach the
+   average gap between past orders.
+   ------------------------------------------------------------------ */
+(() => {
+  const ITEMS = [ // item, most-ordered brand, average gap in days, days since last order on 29 Mar 2025
+    ["Coffee", "Starbucks", 14, 14], ["Milk", "Organic Valley", 11, 7], ["Yogurt", "Chobani", 22.5, 11],
+    ["Bread", "Dave’s Killer Bread", 21, 7], ["Almond milk", "Silk", 118 / 7, 0],
+  ];
+  const input = $("#days"), body = $("#restock-body");
+  const rows = ITEMS.map(([item, brand]) => {
+    const tr = body.insertRow(), bar = document.createElement("i"), level = document.createElement("span");
+    tr.insertCell().textContent = item; tr.insertCell().textContent = brand;
+    level.className = "level"; level.append(bar); tr.insertCell().append(level);
+    return { bar, status: tr.insertCell() };
+  });
+  const update = () => {
+    const ahead = +input.value;
+    let due = 0;
+    ITEMS.forEach(([, , gap, since], i) => {
+      const left = Math.max(0, Math.ceil(gap - since - ahead));
+      if (!left) due++;
+      rows[i].bar.style.width = `${Math.max(0, 1 - (since + ahead) / gap) * 100}%`;
+      rows[i].status.textContent = left ? `${left} ${left === 1 ? "day" : "days"}` : "Restock";
+      rows[i].status.className = left ? "n" : "n due";
+    });
+    $("#days-out").textContent = ahead;
+    $("#restock-note").textContent = `${due} of ${ITEMS.length} due for restock`;
+  };
+  input.addEventListener("input", update); update();
+})();
+
 /* ------------------------------------------------------------------ page */
 document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(b.dataset.cite); b.textContent = "Copied"; } catch { b.textContent = "Couldn’t copy"; }
